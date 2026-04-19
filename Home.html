@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northforge Systems | Build Boldly</title>
+  <style>
+    :root {
+      --bg: #09111f;
+      --panel: rgba(12, 25, 45, 0.82);
+      --panel-strong: #102341;
+      --text: #edf3ff;
+      --muted: #9bb0d0;
+      --line: rgba(173, 197, 239, 0.18);
+      --accent: #4fe0b7;
+      --accent-2: #ffb84d;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79, 224, 183, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(255, 184, 77, 0.15), transparent 20%),
+        linear-gradient(160deg, #07101d 0%, #0b1730 48%, #09111f 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 13, 24, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 0.85rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #2e7fff);
+      color: #04101e;
+      box-shadow: 0 12px 30px rgba(46, 127, 255, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--accent), #2e7fff);
+      color: #05111f;
+      box-shadow: 0 18px 45px rgba(46, 127, 255, 0.2);
+    }
+
+    .button-secondary {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--accent);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin: 1.2rem 0 1rem;
+      font-size: clamp(2.8rem, 5vw, 5.1rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      max-width: 12ch;
+    }
+
+    .hero-copy p {
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 2.3rem;
+    }
+
+    .showcase {
+      padding-top: 0;
+    }
+
+    .slider-shell {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .slider-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.6rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: var(--shadow);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.55s ease;
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      min-height: 26rem;
+      padding: 2rem;
+      display: grid;
+      align-items: end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 10, 19, 0.08), rgba(5, 10, 19, 0.78));
+      z-index: 0;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 1;
+      max-width: 36rem;
+    }
+
+    .slide p {
+      color: #d9e6ff;
+      max-width: 50ch;
+    }
+
+    .slide-aurora {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(79, 224, 183, 0.55), transparent 18%),
+        radial-gradient(circle at 80% 15%, rgba(46, 127, 255, 0.5), transparent 22%),
+        linear-gradient(135deg, #09152a 10%, #102341 55%, #0c1a34 100%);
+    }
+
+    .slide-grid {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(135deg, #08101f 0%, #13284a 45%, #0e1830 100%);
+      background-size: 3rem 3rem, 3rem 3rem, auto;
+    }
+
+    .slide-sunrise {
+      background:
+        radial-gradient(circle at 70% 18%, rgba(255, 184, 77, 0.42), transparent 16%),
+        radial-gradient(circle at 24% 30%, rgba(79, 224, 183, 0.18), transparent 20%),
+        linear-gradient(140deg, #1a2138 0%, #11335b 38%, #0f5670 100%);
+    }
+
+    .slider-controls {
+      position: absolute;
+      inset: auto 1rem 1rem auto;
+      display: flex;
+      gap: 0.7rem;
+      z-index: 2;
+    }
+
+    .slider-button {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(7, 13, 25, 0.45);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .slider-dot.is-active {
+      background: var(--accent);
+      box-shadow: 0 0 0 0.25rem rgba(79, 224, 183, 0.14);
+    }
+
+    .mini-slider .slide {
+      min-height: 18rem;
+      padding: 1.4rem;
+    }
+
+    .mini-slider .slide-content {
+      max-width: 28rem;
+    }
+
+    .mini-slider .slider-controls {
+      inset: 1rem 1rem auto auto;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(7, 13, 25, 0.6));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -20% auto;
+      width: 16rem;
+      height: 16rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 224, 183, 0.24), transparent 68%);
+    }
+
+    .hero-card-top,
+    .hero-card-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(79, 224, 183, 0.12);
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0;
+    }
+
+    .signal {
+      padding: 1rem;
+      border-radius: 1rem;
+      background: rgba(4, 11, 22, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .signal strong {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .timeline div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+    }
+
+    .timeline span:last-child {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    section {
+      padding: 2rem 0 4rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      padding: 1.5rem;
+      border-radius: 1.35rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .card p,
+    .muted {
+      color: var(--muted);
+    }
+
+    .feature-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(79, 224, 183, 0.2), rgba(46, 127, 255, 0.24));
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .list {
+      padding: 0;
+      margin: 1.2rem 0 0;
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .list li {
+      padding: 0.9rem 1rem;
+      border-radius: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .quote {
+      display: grid;
+      gap: 1rem;
+    }
+
+    blockquote {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .cta-panel {
+      padding: 2rem;
+      border-radius: 1.6rem;
+      background:
+        linear-gradient(140deg, rgba(79, 224, 183, 0.12), rgba(46, 127, 255, 0.12)),
+        rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .site-footer {
+      padding: 1.4rem 0 2rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .card-grid,
+      .split-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+
+      .stats,
+      .signal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="Home.html">
+        <span class="brand-mark">N</span>
+        <span>Northforge Systems</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="Home.html">Home</a>
+        <a href="About.html">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#results">Results</a>
+        <a href="Contact.html">Contact</a>
+        <a class="button button-secondary" href="Contact.html">Book a Strategy Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI Platforms • Cloud Systems • Product Engineering</span>
+          <h1>We build the technology that keeps modern companies moving.</h1>
+          <p>Northforge Systems partners with ambitious teams to design resilient platforms, launch customer-facing software, and turn AI from a demo into a dependable part of the business.</p>
+          <div class="cta-row">
+            <a class="button button-primary" href="Contact.html">Start a Project</a>
+            <a class="button button-secondary" href="About.html">Meet the Team</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>42%</strong>
+              <span class="muted">Average release acceleration after platform modernization</span>
+            </div>
+            <div class="stat">
+              <strong>99.95%</strong>
+              <span class="muted">Target uptime across our managed production systems</span>
+            </div>
+            <div class="stat">
+              <strong>18 weeks</strong>
+              <span class="muted">Typical path from discovery to production-ready launch</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Company snapshot">
+          <div class="hero-card-top">
+            <div>
+              <p class="muted">Delivery command center</p>
+              <h2>Ship with fewer bottlenecks</h2>
+            </div>
+            <span class="tag">Live systems</span>
+          </div>
+          <p class="muted">Cross-functional squads align engineering, data, and design so business goals move from roadmap to release without getting stuck in handoffs.</p>
+          <div class="signal-grid">
+            <div class="signal">
+              <strong>12</strong>
+              <span class="muted">Active enterprise programs</span>
+            </div>
+            <div class="signal">
+              <strong>7</strong>
+              <span class="muted">Industries served</span>
+            </div>
+            <div class="signal">
+              <strong>24/7</strong>
+              <span class="muted">Monitoring coverage</span>
+            </div>
+            <div class="signal">
+              <strong>Zero</strong>
+              <span class="muted">Tolerance for brittle MVP debt</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div>
+              <span>Discovery</span>
+              <span>Architecture, risk map, roadmap</span>
+            </div>
+            <div>
+              <span>Build</span>
+              <span>Feature squads, cloud delivery, QA</span>
+            </div>
+            <div>
+              <span>Scale</span>
+              <span>Observability, automation, AI adoption</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Northforge visual showcases">
+      <div class="shell slider-shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Visual Showcase</p>
+            <h2>Snapshots of the systems and teams we help scale.</h2>
+          </div>
+          <p>These sliders add motion and visual storytelling to the homepage while staying lightweight and self-contained.</p>
+        </div>
+
+        <div class="slider-frame" data-slider="primary">
+          <div class="slides">
+            <article class="slide slide-aurora">
+              <div class="slide-content">
+                <p class="eyebrow">Enterprise AI Rollout</p>
+                <h3>From pilot to production across customer support operations.</h3>
+                <p>We designed orchestration, observability, and escalation workflows that let the team deploy AI safely without losing human oversight.</p>
+              </div>
+            </article>
+            <article class="slide slide-grid">
+              <div class="slide-content">
+                <p class="eyebrow">Cloud Modernization</p>
+                <h3>Legacy infrastructure rebuilt into a release-ready platform.</h3>
+                <p>Modern deployment lanes, service visibility, and stronger delivery velocity helped the organization reduce operational drag.</p>
+              </div>
+            </article>
+            <article class="slide slide-sunrise">
+              <div class="slide-content">
+                <p class="eyebrow">Product Launch</p>
+                <h3>Shipping a customer-facing experience without brittle shortcuts.</h3>
+                <p>Northforge teams paired product thinking with platform discipline so launch speed did not create long-term cleanup work.</p>
+              </div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-button" type="button" data-action="prev" aria-label="Previous slide">&#8249;</button>
+            <button class="slider-button" type="button" data-action="next" aria-label="Next slide">&#8250;</button>
+          </div>
+        </div>
+        <div class="slider-dots" data-dots-for="primary" aria-label="Primary slider navigation"></div>
+
+        <div class="slider-frame mini-slider" data-slider="secondary">
+          <div class="slides">
+            <article class="slide slide-grid">
+              <div class="slide-content">
+                <p class="eyebrow">Delivery Rooms</p>
+                <h3>Cross-functional squads with fewer handoffs.</h3>
+                <p>Design, engineering, and platform leads working from the same execution plan.</p>
+              </div>
+            </article>
+            <article class="slide slide-sunrise">
+              <div class="slide-content">
+                <p class="eyebrow">Operations View</p>
+                <h3>Monitoring and release visibility built into the workflow.</h3>
+                <p>Teams see risk earlier, ship more confidently, and recover faster when incidents happen.</p>
+              </div>
+            </article>
+            <article class="slide slide-aurora">
+              <div class="slide-content">
+                <p class="eyebrow">Innovation Tracks</p>
+                <h3>Prototype quickly, then harden the right ideas.</h3>
+                <p>We help organizations test bold ideas without creating architecture debt they regret later.</p>
+              </div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-button" type="button" data-action="prev" aria-label="Previous slide">&#8249;</button>
+            <button class="slider-button" type="button" data-action="next" aria-label="Next slide">&#8250;</button>
+          </div>
+        </div>
+        <div class="slider-dots" data-dots-for="secondary" aria-label="Secondary slider navigation"></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What We Do</p>
+            <h2>Technology services built for real operational pressure.</h2>
+          </div>
+          <p>We work best with companies at an inflection point: scaling fast, modernizing legacy systems, or investing in AI and automation without compromising reliability.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="feature-icon">01</div>
+            <h3>Product Engineering</h3>
+            <p>Full-stack delivery for web platforms, internal tools, and digital products that need to launch fast and remain maintainable over time.</p>
+          </article>
+          <article class="card">
+            <div class="feature-icon">02</div>
+            <h3>Cloud Modernization</h3>
+            <p>Migrate fragile systems, reduce operational drag, and build infrastructure that supports compliance, resilience, and growth.</p>
+          </article>
+          <article class="card">
+            <div class="feature-icon">03</div>
+            <h3>AI Enablement</h3>
+            <p>Deploy practical AI workflows, copilots, and automation layers that fit the business instead of adding more chaos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="shell split-panel">
+        <div class="card">
+          <p class="eyebrow">How We Work</p>
+          <h2>Senior operators, not seat-fillers.</h2>
+          <p>Our teams blend strategy and execution. That means we can challenge assumptions, simplify the roadmap, and still write the code, ship the release, and monitor the rollout.</p>
+          <ul class="list">
+            <li>Embedded delivery leads who keep business and engineering aligned</li>
+            <li>Clear technical decision records and measurable release milestones</li>
+            <li>Security, performance, and reliability considered from day one</li>
+          </ul>
+        </div>
+
+        <div class="card quote">
+          <p class="eyebrow">Client Perspective</p>
+          <blockquote>"Northforge gave us a senior team that could design the platform, clean up the architecture, and still move at startup speed."</blockquote>
+          <div class="muted">
+            Maya Chen, COO at a logistics technology company
+          </div>
+          <a class="button button-primary" href="About.html">Learn Why Teams Choose Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="cta-panel">
+          <p class="eyebrow">Ready To Move</p>
+          <h2>Your next release should create momentum, not more cleanup.</h2>
+          <p class="muted">If you need a partner for platform work, AI delivery, or end-to-end product execution, we’re ready to help shape the next chapter.</p>
+          <div class="cta-row" style="justify-content:center; margin-bottom: 0;">
+            <a class="button button-primary" href="Contact.html">Contact Northforge</a>
+            <a class="button button-secondary" href="About.html">About Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>Northforge Systems</span>
+      <span>Technology strategy, engineering, and AI delivery for ambitious teams.</span>
+    </div>
+  </footer>
+  <script>
+    const sliders = document.querySelectorAll("[data-slider]");
+
+    sliders.forEach((slider, sliderIndex) => {
+      const track = slider.querySelector(".slides");
+      const slides = Array.from(slider.querySelectorAll(".slide"));
+      const dotsHost = document.querySelector(`[data-dots-for="${slider.dataset.slider}"]`);
+      let currentIndex = 0;
+
+      const update = (nextIndex) => {
+        currentIndex = (nextIndex + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        if (dotsHost) {
+          dotsHost.querySelectorAll(".slider-dot").forEach((dot, index) => {
+            dot.classList.toggle("is-active", index === currentIndex);
+          });
+        }
+      };
+
+      if (dotsHost) {
+        dotsHost.innerHTML = "";
+        slides.forEach((_, index) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "slider-dot";
+          dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+          dot.addEventListener("click", () => update(index));
+          dotsHost.appendChild(dot);
+        });
+      }
+
+      slider.querySelector('[data-action="prev"]').addEventListener("click", () => update(currentIndex - 1));
+      slider.querySelector('[data-action="next"]').addEventListener("click", () => update(currentIndex + 1));
+
+      update(0);
+      setInterval(() => update(currentIndex + 1), 4500 + sliderIndex * 1200);
+    });
+  </script>
+</body>
+</html>

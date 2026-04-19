@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Northforge Systems</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --panel: rgba(255, 255, 255, 0.84);
+      --panel-strong: #ffffff;
+      --text: #0f1b2d;
+      --muted: #58667e;
+      --line: rgba(15, 27, 45, 0.08);
+      --accent: #0d7bff;
+      --accent-2: #0fc49a;
+      --ink: #08101f;
+      --max: 1140px;
+      --shadow: 0 24px 60px rgba(18, 31, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(13, 123, 255, 0.08), transparent 18%),
+        linear-gradient(180deg, #f7f9fd 0%, #eff4fb 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      background: rgba(243, 246, 251, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 27, 45, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 0.85rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--accent), #4d9dff);
+      color: white;
+      box-shadow: 0 15px 35px rgba(13, 123, 255, 0.18);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .hero {
+      padding: 5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(13, 123, 255, 0.08);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.88rem;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      margin: 1rem 0 1.2rem;
+      max-width: 10ch;
+    }
+
+    p {
+      line-height: 1.75;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 58ch;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      border-radius: 1.5rem;
+    }
+
+    .hero-card {
+      padding: 1.6rem;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(244, 248, 255, 0.88)),
+        white;
+    }
+
+    .metric-grid,
+    .value-grid,
+    .team-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 1.1rem;
+    }
+
+    .metric {
+      padding: 1rem;
+      border-radius: 1rem;
+      background: rgba(13, 123, 255, 0.05);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    section {
+      padding: 1.2rem 0 3.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 0;
+    }
+
+    .card {
+      padding: 1.5rem;
+    }
+
+    .value-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .value-tag {
+      display: inline-block;
+      margin-bottom: 0.9rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.2rem;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.7rem;
+      color: var(--muted);
+    }
+
+    .checklist li {
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      background: rgba(15, 196, 154, 0.08);
+      border: 1px solid rgba(15, 196, 154, 0.12);
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .person {
+      padding: 1.5rem;
+    }
+
+    .avatar {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 1rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #0d7bff, #0fc49a);
+    }
+
+    .role {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(13, 123, 255, 0.08), rgba(15, 196, 154, 0.1));
+    }
+
+    .site-footer {
+      padding: 1.4rem 0 2rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(15, 27, 45, 0.08);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .story,
+      .value-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .nav-links,
+      .metric-grid {
+        flex-wrap: wrap;
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="Home.html">
+        <span class="brand-mark">N</span>
+        <span>Northforge Systems</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="Home.html">Home</a>
+        <a href="About.html">About Us</a>
+        <a href="Contact.html">Contact</a>
+        <a class="button button-secondary" href="Contact.html">Talk to Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">About Northforge</span>
+          <h1>We help companies scale with clarity.</h1>
+          <p class="lead">Northforge Systems was founded to close the gap between ambitious business strategy and dependable technical execution. We build digital products, modernize infrastructure, and guide AI adoption with the same bias: make it useful, resilient, and measurable.</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.8rem;">
+            <a class="button button-primary" href="Contact.html">Work With Us</a>
+            <a class="button button-secondary" href="Home.html">Back to Home</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>What defines us</h2>
+          <p class="lead">We are a senior technology company built around ownership, candor, and practical execution. Our teams are designed to reduce drag, not add layers.</p>
+          <div class="metric-grid">
+            <div class="metric">
+              <strong>2017</strong>
+              <span>Year the company was founded</span>
+            </div>
+            <div class="metric">
+              <strong>60+</strong>
+              <span>Strategists, engineers, and operators</span>
+            </div>
+            <div class="metric">
+              <strong>5</strong>
+              <span>Core delivery disciplines</span>
+            </div>
+            <div class="metric">
+              <strong>1 goal</strong>
+              <span>Build systems teams can trust</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our Values</p>
+            <h2>The way we work is part of the product.</h2>
+          </div>
+          <p>We believe strong technology outcomes come from disciplined collaboration, honest tradeoff discussions, and a willingness to stay accountable after launch.</p>
+        </div>
+
+        <div class="value-grid">
+          <article class="card">
+            <span class="value-tag">Ownership</span>
+            <h3>We stay with the hard parts.</h3>
+            <p>From discovery through rollout, we take responsibility for the details that determine whether a system succeeds in production.</p>
+          </article>
+          <article class="card">
+            <span class="value-tag">Clarity</span>
+            <h3>We make complexity understandable.</h3>
+            <p>Our teams turn technical ambiguity into roadmaps, decisions, and delivery plans that leaders and engineers can both trust.</p>
+          </article>
+          <article class="card">
+            <span class="value-tag">Momentum</span>
+            <h3>We build progress that compounds.</h3>
+            <p>Every engagement is structured to create long-term leverage, not short-term motion that leaves future teams with cleanup work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell story">
+        <article class="card">
+          <p class="eyebrow">Our Story</p>
+          <h2>Built for companies in transition.</h2>
+          <p>Northforge grew by helping organizations through high-stakes moments: a platform re-architecture, a rapid scale-up, a new product launch, or an AI initiative that needed real governance. Those moments require speed, but they also require calm technical judgment.</p>
+          <p>That combination is where we do our best work. We bring senior leadership into delivery, build with modern engineering practices, and leave clients with systems that are easier to operate than the ones they started with.</p>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">What Clients Count On</p>
+          <h2>We bring structure without slowing things down.</h2>
+          <ul class="checklist">
+            <li>Strategy that turns into action, not slide decks</li>
+            <li>Cross-functional squads that can ship and support</li>
+            <li>Architectures designed for scale, security, and handoff</li>
+            <li>Leadership communication that stays honest and concrete</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Leadership</p>
+            <h2>The kind of team you want in the room when the stakes are high.</h2>
+          </div>
+          <p>Our leadership group combines experience in product, cloud infrastructure, security, and organizational change, which lets us support both technical teams and executive stakeholders.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="card person">
+            <div class="avatar">AL</div>
+            <h3>Avery Lang</h3>
+            <div class="role">Chief Executive Officer</div>
+            <p>Drives company vision and partners with executive teams on digital transformation and growth strategy.</p>
+          </article>
+          <article class="card person">
+            <div class="avatar">SM</div>
+            <h3>Sofia Malik</h3>
+            <div class="role">Chief Technology Officer</div>
+            <p>Leads architecture and platform decisions across cloud modernization, delivery excellence, and AI systems.</p>
+          </article>
+          <article class="card person">
+            <div class="avatar">JR</div>
+            <h3>Jordan Reyes</h3>
+            <div class="role">VP of Delivery</div>
+            <p>Owns execution strategy, delivery governance, and the operating rhythms that keep complex programs on track.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="card cta">
+          <p class="eyebrow">Let’s Build</p>
+          <h2>Looking for a technology partner that can think and ship?</h2>
+          <p class="lead" style="margin-inline:auto;">Northforge works with startups, scale-ups, and established companies that need technical leadership with execution behind it.</p>
+          <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.4rem;">
+            <a class="button button-primary" href="Contact.html">Start the Conversation</a>
+            <a class="button button-secondary" href="Home.html">View Home Page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>Northforge Systems</span>
+      <span>Designing dependable technology for growing companies.</span>
+    </div>
+  </footer>
+</body>
+</html>
